@@ -1,0 +1,58 @@
+version: "3.8"
+
+# Odoo Community — Self-Hosted Local Accounting
+# Usage:
+#   docker compose up -d          — start in background
+#   docker compose down           — stop
+#   docker compose logs -f odoo   — follow logs
+#
+# First run: visit http://localhost:8069
+# Create database with master password from POSTGRES_PASSWORD below
+
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: odoo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo_pass_2026
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo:17.0
+    container_name: odoo_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+      - "8072:8072"   # long-polling / live chat
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: odoo
+      PASSWORD: odoo_pass_2026
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+    command: >
+      -- --db_host=db
+         --db_port=5432
+         --db_user=odoo
+         --db_password=odoo_pass_2026
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:

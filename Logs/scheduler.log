@@ -1,0 +1,25 @@
+2026-03-18T13:27:04Z | SETUP | task-scheduler | Registering all tasks
+2026-03-18T13:27:04Z | FAILED | AIEmployee_gmail_watcher | Access is denied.
+
+2026-03-18T13:27:04Z | FAILED | AIEmployee_dashboard_manager | Access is denied.
+
+2026-03-18T13:27:04Z | FAILED | AIEmployee_linkedin_post | Access is denied.
+
+2026-03-18T13:27:04Z | FAILED | AIEmployee_create_plan | Access is denied.
+
+2026-03-18T13:27:04Z | FAILED | AIEmployee_hitl_watcher | Access is denied.
+
+2026-03-18T13:27:04Z | FAILED | AIEmployee_drop_watcher | Access is denied.
+
+2026-03-18T13:27:04Z | SETUP_COMPLETE | task-scheduler | 6 tasks registered
+2026-03-18T13:27:31Z | SETUP | task-scheduler | Registering all tasks
+2026-03-18T13:27:31Z | REGISTERED | AIEmployee_gmail_watcher | Poll Gmail every 15 min, create tasks in /Needs_Action
+2026-03-18T13:27:31Z | REGISTERED | AIEmployee_dashboard_manager | Rebuild Dashboard.md daily at 08:00
+2026-03-18T13:27:31Z | REGISTERED | AIEmployee_linkedin_post | Draft LinkedIn post Mon/Wed/Fri at 09:00
+2026-03-18T13:27:31Z | REGISTERED | AIEmployee_create_plan | Weekly planning loop over /Needs_Action every Monday at 07:30
+2026-03-18T13:27:31Z | FAILED | AIEmployee_hitl_watcher | Access is denied.
+
+2026-03-18T13:27:31Z | FAILED | AIEmployee_drop_watcher | Access is denied.
+
+2026-03-18T13:27:31Z | SETUP_COMPLETE | task-scheduler | 6 tasks registered
+2026-03-18T18:45:00Z | SETUP_COMPLETE | task-scheduler | 6 tasks registered: gmail_watcher(15min), dashboard_manager(daily 08:00), linkedin_post(MWF 09:00), create_plan(Mon 07:30), hitl_watcher(logon), drop_watcher(logon)

@@ -1,0 +1,27 @@
+# Secrets — never commit
+.env
+*.env
+.env.local
+
+# Node
+node_modules/
+*/node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Odoo Docker data (large, local only)
+odoo-docker/odoo-data/
+
+# Claude settings (contains live API tokens/passwords)
+.claude/settings.json
+.claude/settings.local.json
+
+# Password reset SQL (may contain sensitive hashes)
+reset_pw.sql
+
+# OS
+.DS_Store
+Thumbs.db

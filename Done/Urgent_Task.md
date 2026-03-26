@@ -1,0 +1,1 @@
+- > "Draft a professional email to a potential client explaining our new AI automation services and save the draft in the /Inbox folder."
